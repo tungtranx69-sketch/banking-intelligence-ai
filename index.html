@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#b5122b"><meta name="description" content="Banking Intelligence AI - tra cứu doanh nghiệp và dữ liệu tài chính">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+<title>Banking Intelligence AI</title>
+</head>
+<body>
+<header class="topbar">
+  <div class="brandmark">BI</div><div><div class="brand">BANKING INTELLIGENCE</div><div class="subbrand">AI • BUSINESS • FINANCE</div></div>
+  <button class="iconbtn" id="installBtn" aria-label="Cài ứng dụng" hidden>＋</button>
+</header>
+<main>
+<section class="welcome">
+ <div class="eyebrow">TRỢ LÝ KINH DOANH NGÂN HÀNG</div>
+ <h1>Tìm đúng dữ liệu.<br><span>Khai thác đúng cơ hội.</span></h1>
+ <p>Tra cứu doanh nghiệp, theo dõi tài chính và tổng hợp nguồn công khai trên một giao diện tối ưu cho điện thoại.</p>
+</section>
+<nav class="tabs" aria-label="Chức năng">
+ <button class="tab active" data-tab="business">🏢 Doanh nghiệp</button>
+ <button class="tab" data-tab="rates">🏦 Lãi suất</button>
+ <button class="tab" data-tab="tools">📊 Công cụ</button>
+</nav>
+
+<section id="business" class="panel">
+ <div class="sectionhead"><div><div class="eyebrow">BUSINESS INTELLIGENCE</div><h2>Tra cứu doanh nghiệp</h2></div><span class="pill">Toàn quốc</span></div>
+ <label class="fieldlabel" for="keyword">Từ khóa tìm kiếm</label>
+ <div class="searchrow"><input id="keyword" placeholder="Tên công ty, mã số thuế, ngành nghề…" autocomplete="off"><button id="searchBtn">Tìm</button></div>
+ <div class="filters">
+  <label>Tỉnh/thành<select id="province"><option value="">Tất cả tỉnh/thành</option></select></label>
+  <label>Ngành nghề<select id="industry"><option value="">Tất cả ngành nghề</option><option>Xây dựng</option><option>Bất động sản</option><option>Sản xuất</option><option>Thương mại</option><option>Vận tải và logistics</option><option>Công nghệ thông tin</option><option>Du lịch và lưu trú</option></select></label>
+ </div>
+ <div class="notice">Bản khởi tạo đang dùng dữ liệu minh họa để kiểm tra giao diện. Kết quả thực tế cần kết nối API hợp pháp và khóa truy cập của nhà cung cấp.</div>
+ <div class="resultbar"><strong id="resultCount">3 kết quả mẫu</strong><button class="textbtn" id="exportBtn">↓ Xuất CSV</button></div>
+ <div id="results" class="results"></div>
+</section>
+
+<section id="rates" class="panel hidden">
+ <div class="sectionhead"><div><div class="eyebrow">MARKET WATCH</div><h2>Theo dõi lãi suất</h2></div><span class="pill">Dữ liệu mẫu</span></div>
+ <p class="muted">Bảng dưới đây chỉ minh họa cách trình bày, không phải lãi suất đang áp dụng.</p>
+ <div class="rategrid">
+  <article class="ratecard"><span>Tiền gửi 6 tháng</span><b>—</b><small>Chờ kết nối nguồn dữ liệu</small></article>
+  <article class="ratecard"><span>Tiền gửi 12 tháng</span><b>—</b><small>Chờ kết nối nguồn dữ liệu</small></article>
+  <article class="ratecard"><span>Vay mua nhà</span><b>—</b><small>Chờ kết nối nguồn dữ liệu</small></article>
+  <article class="ratecard"><span>Tỷ giá USD/VND</span><b>—</b><small>Chờ kết nối nguồn dữ liệu</small></article>
+ </div>
+ <div class="notice">Có thể bổ sung nguồn công bố chính thức của ngân hàng và dữ liệu thị trường được cấp phép. Hệ thống sẽ lưu ngày cập nhật và nguồn cho từng mức lãi suất.</div>
+</section>
+
+<section id="tools" class="panel hidden">
+ <div class="sectionhead"><div><div class="eyebrow">WORKSPACE</div><h2>Công cụ dữ liệu</h2></div></div>
+ <div class="toolcard"><div class="toolicon">⌕</div><div><b>AI Search</b><p>Tóm tắt thông tin từ các trang công khai và gắn nguồn tham khảo.</p><span class="status">Sẽ tích hợp API tìm kiếm</span></div></div>
+ <div class="toolcard"><div class="toolicon">▦</div><div><b>Xuất dữ liệu</b><p>Tải danh sách kết quả đang hiển thị thành tệp CSV, mở được bằng Excel.</p><span class="status ready">Đã có trong bản thử nghiệm</span></div></div>
+ <div class="toolcard"><div class="toolicon">🔐</div><div><b>Kết nối API</b><p>Thêm khóa API ở máy chủ bảo mật, không đặt khóa bí mật trực tiếp trong ứng dụng điện thoại.</p><span class="status">Cần cấu hình máy chủ</span></div></div>
+</section>
+<footer><b>Banking Intelligence AI</b><span>Phiên bản thử nghiệm 0.1 • Không phải hệ thống dữ liệu ngân hàng chính thức</span></footer>
+</main>
+<script src="app.js"></script>
+</body></html>
