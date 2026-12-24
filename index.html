@@ -16,7 +16,20 @@
  <div class="eyebrow">TRỢ LÝ KINH DOANH NGÂN HÀNG</div>
  <h1>Tìm đúng dữ liệu.<br><span>Khai thác đúng cơ hội.</span></h1>
  <p>Tra cứu doanh nghiệp, theo dõi tài chính và tổng hợp nguồn công khai trên một giao diện tối ưu cho điện thoại.</p>
+</section><section id="lookup-panel">
+  <select id="search-mode">
+    <option value="mst">1. Mã số thuế</option>
+    <option value="k">2. Tên doanh nghiệp</option>
+    <option value="l">3. Tỉnh/Thành phố (slug, vd: ha-noi)</option>
+    <option value="i">4. Ngành nghề</option>
+  </select>
+
+  <input id="search-value" type="text" placeholder="Nhập giá trị tra cứu..." />
+  <button id="search-btn" type="button">Tra cứu</button>
 </section>
+
+<pre id="result-box"></pre>
+
 <nav class="tabs" aria-label="Chức năng">
  <button class="tab active" data-tab="business">🏢 Doanh nghiệp</button>
  <button class="tab" data-tab="rates">🏦 Lãi suất</button>
