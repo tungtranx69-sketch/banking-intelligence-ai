@@ -21,3 +21,43 @@ document.querySelector("#exportBtn").addEventListener("click",()=>{const rows=wi
 let deferredPrompt;window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredPrompt=e;const b=document.querySelector("#installBtn");b.hidden=false;b.onclick=async()=>{deferredPrompt.prompt();deferredPrompt=null;b.hidden=true}});
 if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 render();
+const API_BASE = "https://thongtindoanhnghiep.co";
+
+function buildLookupUrl(mode, rawValue) {
+  const value = rawValue.trim();
+  if (!value) throw new Error("Vui lòng nhập giá trị tra cứu.");
+
+  if (mode === "mst") {
+    return `${API_BASE}/api/company/${encodeURIComponent(value)}`;
+  }
+
+  const params = new URLSearchParams({ [mode]: value, p: "1", r: "20" });
+  return `${API_BASE}/api/company?${params.toString()}`;
+}
+
+async function fetchCompanyData(mode, value) {
+  const url = buildLookupUrl(mode, value);
+  const res = await fetch(url, {
+    headers: { Accept: "application/json" },
+  });
+
+  if (!res.ok) {
+    throw new Error(`Lỗi gọi API (${res.status})`);
+  }
+  return res.json();
+}
+
+document.getElementById("search-btn")?.addEventListener("click", async () => {
+  const mode = document.getElementById("search-mode").value;
+  const value = document.getElementById("search-value").value;
+  const box = document.getElementById("result-box");
+
+  box.textContent = "Đang tra cứu...";
+  try {
+    const data = await fetchCompanyData(mode, value);
+    // In tạm JSON thô để kiểm tra đúng cấu trúc field trước khi dựng bảng
+    box.textContent = JSON.stringify(data, null, 2);
+  } catch (err) {
+    box.textContent = `Không tra cứu được: ${err.message}`;
+  }
+});
